@@ -1,0 +1,10 @@
+{
+  "rows_compared": 1852394,
+  "features_compared": 20,
+  "different_values": 0,
+  "by_feature": {},
+  "upload_s": 19.2,
+  "query_s": 5.7,
+  "mb_processed": 146.4,
+  "billing_account": false
+}

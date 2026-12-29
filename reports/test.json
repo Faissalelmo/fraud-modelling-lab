@@ -1,0 +1,653 @@
+{
+  "periods": {
+    "train": {
+      "from": "2019-02-01",
+      "to": "2020-03-25",
+      "payments": 1029427,
+      "frauds": 5781
+    },
+    "valid": {
+      "from": "2020-04-01",
+      "to": "2020-05-25",
+      "payments": 121453,
+      "frauds": 721
+    },
+    "calib": {
+      "from": "2020-06-01",
+      "to": "2020-08-25",
+      "payments": 242767,
+      "frauds": 1121
+    },
+    "test": {
+      "from": "2020-09-01",
+      "to": "2021-01-01",
+      "payments": 351054,
+      "frauds": 1276
+    }
+  },
+  "params": {
+    "max_depth": 10,
+    "learning_rate": 0.05,
+    "min_child_weight": 5,
+    "subsample": 0.9,
+    "colsample_bytree": 0.5,
+    "reg_lambda": 10.0
+  },
+  "trees": 479,
+  "review_cost": 5.0,
+  "train_seconds": 7.3,
+  "calibration_choice": {
+    "xgboost": "platt",
+    "logistic": "platt",
+    "xgboost_scores": {
+      "none": {
+        "brier": 0.0005694820409746947,
+        "ece": 0.0002666733326498323,
+        "expected_frauds": 490.7412102068985,
+        "actual_frauds": 522
+      },
+      "platt": {
+        "brier": 0.0005553800663490894,
+        "ece": 9.964007381545642e-05,
+        "expected_frauds": 511.883048607832,
+        "actual_frauds": 522
+      },
+      "isotonic": {
+        "brier": 0.0005576203028741928,
+        "ece": 7.19956276249189e-05,
+        "expected_frauds": 513.1573530238522,
+        "actual_frauds": 522
+      }
+    }
+  },
+  "policy": {
+    "chosen": "value",
+    "threshold": 0.015642430708753388,
+    "logistic_threshold": 0.024120564106959404,
+    "calib_cost_fixed": 14747.04,
+    "calib_cost_value": 12440.75
+  },
+  "test": {
+    "no_control": {
+      "alerts": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "value_recall": 0.0,
+      "false_alerts_per_1000": 0.0,
+      "cost": 692594.8300000001
+    },
+    "rules": {
+      "alerts": 5286,
+      "precision": 0.16988270904275446,
+      "recall": 0.7037617554858934,
+      "value_recall": 0.9566977131492592,
+      "false_alerts_per_1000": 12.545100034879265,
+      "cost": 56420.94
+    },
+    "logistic": {
+      "alerts": 4672,
+      "precision": 0.2204623287671233,
+      "recall": 0.8072100313479624,
+      "value_recall": 0.9627535336929961,
+      "false_alerts_per_1000": 10.412318670699701,
+      "cost": 49156.71,
+      "auc_pr": 0.7414166830758282,
+      "auc_roc": 0.9783228481187468,
+      "brier": 0.0015255911275744438,
+      "ece": 0.0007109104811896028,
+      "expected_frauds": 1508.4661865234375,
+      "actual_frauds": 1276
+    },
+    "xgboost": {
+      "alerts": 2348,
+      "precision": 0.5242759795570698,
+      "recall": 0.9647335423197492,
+      "value_recall": 0.9966821727502644,
+      "false_alerts_per_1000": 3.193454133764845,
+      "cost": 14037.91,
+      "auc_pr": 0.9689403836633196,
+      "auc_roc": 0.9987804960785606,
+      "brier": 0.0004172579798247349,
+      "ece": 0.00016558755890637178,
+      "expected_frauds": 1331.6160399687133,
+      "actual_frauds": 1276,
+      "uncalibrated": {
+        "brier": 0.00041418206208284535,
+        "ece": 5.696543422702484e-05,
+        "expected_frauds": 1260.3027866453583,
+        "actual_frauds": 1276
+      }
+    },
+    "fraud_amount": 692594.8300000001,
+    "xgboost_fixed_threshold": {
+      "alerts": 2654,
+      "precision": 0.4724943481537302,
+      "recall": 0.9827586206896551,
+      "value_recall": 0.9932051615227909,
+      "false_alerts_per_1000": 4.002538753151999,
+      "cost": 17976.07
+    },
+    "xgboost_value_policy": {
+      "alerts": 2348,
+      "precision": 0.5242759795570698,
+      "recall": 0.9647335423197492,
+      "value_recall": 0.9966821727502644,
+      "false_alerts_per_1000": 3.193454133764845,
+      "cost": 14037.91
+    }
+  },
+  "bootstrap": {
+    "a_ci": [
+      0.9570415338980163,
+      0.9778445862963023
+    ],
+    "b_ci": [
+      0.6906098918661341,
+      0.7751329106475254
+    ],
+    "diff_ci": [
+      0.19864575669956278,
+      0.2666721575390613
+    ]
+  },
+  "reliability": [
+    {
+      "predicted": 0.0010976994363779177,
+      "observed": 0.0,
+      "n": 1029
+    },
+    {
+      "predicted": 0.0013349847067962682,
+      "observed": 0.0009727626459143969,
+      "n": 1028
+    },
+    {
+      "predicted": 0.001677149865134931,
+      "observed": 0.0,
+      "n": 1028
+    },
+    {
+      "predicted": 0.002186919383529695,
+      "observed": 0.0019455252918287938,
+      "n": 1028
+    },
+    {
+      "predicted": 0.0029953814777082632,
+      "observed": 0.0019455252918287938,
+      "n": 1028
+    },
+    {
+      "predicted": 0.0044484881419645395,
+      "observed": 0.0019455252918287938,
+      "n": 1028
+    },
+    {
+      "predicted": 0.0076547841931127614,
+      "observed": 0.0019455252918287938,
+      "n": 1028
+    },
+    {
+      "predicted": 0.018744370391300887,
+      "observed": 0.011673151750972763,
+      "n": 1028
+    },
+    {
+      "predicted": 0.24771074998446108,
+      "observed": 0.2178988326848249,
+      "n": 1028
+    },
+    {
+      "predicted": 0.9920589278866109,
+      "observed": 0.9922254616132167,
+      "n": 1029
+    }
+  ],
+  "review_cost_sensitivity": [
+    {
+      "review_cost": 2.0,
+      "rules": 40562.94,
+      "no_control": 692594.8300000001,
+      "logistic": 31872.920000000002,
+      "xgboost": 7940.75
+    },
+    {
+      "review_cost": 5.0,
+      "rules": 56420.94,
+      "no_control": 692594.8300000001,
+      "logistic": 49156.71,
+      "xgboost": 14037.91
+    },
+    {
+      "review_cost": 10.0,
+      "rules": 82850.94,
+      "no_control": 692594.8300000001,
+      "logistic": 68633.99,
+      "xgboost": 24356.27
+    },
+    {
+      "review_cost": 25.0,
+      "rules": 162140.94,
+      "no_control": 692594.8300000001,
+      "logistic": 105394.23999999999,
+      "xgboost": 48816.15
+    },
+    {
+      "review_cost": 50.0,
+      "rules": 294290.94,
+      "no_control": 692594.8300000001,
+      "logistic": 146201.38,
+      "xgboost": 80501.9
+    }
+  ],
+  "months": {
+    "2020-09": {
+      "payments": 69533,
+      "frauds": 340,
+      "auc_pr": 0.9710891609154063,
+      "expected_frauds": 346.8824398139604,
+      "recall": 0.9764705882352941,
+      "precision": 0.5665529010238908
+    },
+    "2020-10": {
+      "payments": 69348,
+      "frauds": 384,
+      "auc_pr": 0.9723057927567004,
+      "expected_frauds": 391.9243228332326,
+      "recall": 0.9583333333333334,
+      "precision": 0.5906902086677368
+    },
+    "2020-11": {
+      "payments": 72635,
+      "frauds": 294,
+      "auc_pr": 0.9775185543607454,
+      "expected_frauds": 316.05008459684706,
+      "recall": 0.9693877551020408,
+      "precision": 0.5480769230769231
+    },
+    "2020-12": {
+      "payments": 139538,
+      "frauds": 258,
+      "auc_pr": 0.9519182502096749,
+      "expected_frauds": 276.75919272467326,
+      "recall": 0.9534883720930233,
+      "precision": 0.3974151857835218
+    }
+  },
+  "categories": {
+    "entertainment": {
+      "payments": 25388,
+      "frauds": 30,
+      "auc_pr": 0.9831015037593984,
+      "expected_frauds": 34.51743730416407,
+      "recall": 1.0,
+      "precision": 0.375
+    },
+    "food_dining": {
+      "payments": 24542,
+      "frauds": 27,
+      "auc_pr": 0.7045263571419137,
+      "expected_frauds": 25.39116290740564,
+      "recall": 0.7777777777777778,
+      "precision": 0.3181818181818182
+    },
+    "gas_transport": {
+      "payments": 35559,
+      "frauds": 101,
+      "auc_pr": 0.9967630792962447,
+      "expected_frauds": 99.73059522201484,
+      "recall": 0.9801980198019802,
+      "precision": 0.9705882352941176
+    },
+    "grocery_net": {
+      "payments": 12427,
+      "frauds": 24,
+      "auc_pr": 0.9030859380006522,
+      "expected_frauds": 28.165243238798663,
+      "recall": 0.875,
+      "precision": 0.7777777777777778
+    },
+    "grocery_pos": {
+      "payments": 33343,
+      "frauds": 291,
+      "auc_pr": 0.9999411562560236,
+      "expected_frauds": 292.5933452797368,
+      "recall": 1.0,
+      "precision": 0.9509803921568627
+    },
+    "health_fitness": {
+      "payments": 23115,
+      "frauds": 20,
+      "auc_pr": 0.8065010934386766,
+      "expected_frauds": 23.043675055207185,
+      "recall": 0.85,
+      "precision": 0.68
+    },
+    "home": {
+      "payments": 33188,
+      "frauds": 35,
+      "auc_pr": 0.9217436714972796,
+      "expected_frauds": 33.42970267749721,
+      "recall": 1.0,
+      "precision": 0.43209876543209874
+    },
+    "kids_pets": {
+      "payments": 30637,
+      "frauds": 36,
+      "auc_pr": 0.8486380915711443,
+      "expected_frauds": 35.816206930310415,
+      "recall": 0.75,
+      "precision": 0.675
+    },
+    "misc_net": {
+      "payments": 17402,
+      "frauds": 170,
+      "auc_pr": 0.9757802631567275,
+      "expected_frauds": 173.0527883967302,
+      "recall": 1.0,
+      "precision": 0.4843304843304843
+    },
+    "misc_pos": {
+      "payments": 21778,
+      "frauds": 38,
+      "auc_pr": 0.8594027847946426,
+      "expected_frauds": 46.67848480727198,
+      "recall": 0.8157894736842105,
+      "precision": 0.25203252032520324
+    },
+    "personal_care": {
+      "payments": 24802,
+      "frauds": 38,
+      "auc_pr": 0.8047669139087268,
+      "expected_frauds": 41.66168896854897,
+      "recall": 0.8421052631578947,
+      "precision": 0.6274509803921569
+    },
+    "shopping_net": {
+      "payments": 26231,
+      "frauds": 326,
+      "auc_pr": 0.9935601181629999,
+      "expected_frauds": 346.59368377481235,
+      "recall": 1.0,
+      "precision": 0.5241157556270096
+    },
+    "shopping_pos": {
+      "payments": 31641,
+      "frauds": 118,
+      "auc_pr": 0.9571854960780196,
+      "expected_frauds": 127.59407627398092,
+      "recall": 0.9915254237288136,
+      "precision": 0.3023255813953488
+    },
+    "travel": {
+      "payments": 11001,
+      "frauds": 22,
+      "auc_pr": 0.799700995262021,
+      "expected_frauds": 23.34794913223407,
+      "recall": 0.6363636363636364,
+      "precision": 0.16091954022988506
+    }
+  },
+  "fraud_only_cards": {
+    "payments": 126,
+    "without_them": {
+      "payments": 350928,
+      "frauds": 1150,
+      "auc_pr": 0.9638884853351664,
+      "expected_frauds": 1207.9374019412485,
+      "recall": 0.9608695652173913,
+      "precision": 0.4972997299729973
+    }
+  },
+  "feature_psi": {
+    "amount": 5.537397887466614e-05,
+    "hour": 5.32027836416313e-05,
+    "weekday": 0.09159720687089062,
+    "night": 0.0,
+    "card_n_1h": 0.005161485620007952,
+    "card_n_24h": 0.05140816312872389,
+    "card_sum_24h": 0.030978724058098688,
+    "card_max_24h": 0.015511021710691669,
+    "card_n_7d": 0.08747293309210166,
+    "card_n_30d": 0.04730500038098144,
+    "card_avg_30d": 0.0031463819569274784,
+    "card_night_share_30d": 0.003970635072513486,
+    "secs_since_prev": 0.015150913126542837,
+    "card_cat_n_30d": 0.023760000090736214,
+    "card_cat_avg_30d": 0.0017527636756729313,
+    "amount_vs_card": 0.00010426651956551539,
+    "amount_vs_card_cat": 0.0015056753230330727,
+    "card_merchant_n_90d": 0.0037389083794546144,
+    "merchant_n_24h": 0.07030380866231234,
+    "merchant_avg_7d": 0.0035355095449829134
+  },
+  "score_psi": 0.0002243009872849022,
+  "unseen_cards": {
+    "cards": 195,
+    "frauds": 222,
+    "auc_pr_cards_in_training": 0.9632431103629333,
+    "auc_pr_cards_unseen": 0.9605263179017314
+  },
+  "fraud_types": {
+    "k": 8,
+    "silhouette": {
+      "2": 0.4033450885078491,
+      "3": 0.4566284675459778,
+      "4": 0.5006514124930043,
+      "5": 0.5137738732420627,
+      "6": 0.5366290780479439,
+      "7": 0.5483777012987067,
+      "8": 0.5720820021350583
+    },
+    "stability_ari_min": 0.9017622481226433,
+    "types": [
+      {
+        "train_frauds": 883,
+        "test_frauds": 187,
+        "median_amount": 315.86,
+        "night_share": 0.9490373725934315,
+        "online_share": 0.0,
+        "top_category": "grocery_pos",
+        "recall": 0.9893048128342246
+      },
+      {
+        "train_frauds": 1600,
+        "test_frauds": 403,
+        "median_amount": 939.3900000000001,
+        "night_share": 0.95,
+        "online_share": 1.0,
+        "top_category": "shopping_net",
+        "recall": 1.0
+      },
+      {
+        "train_frauds": 694,
+        "test_frauds": 152,
+        "median_amount": 18.435000000000002,
+        "night_share": 0.9452449567723343,
+        "online_share": 0.0,
+        "top_category": "kids_pets",
+        "recall": 0.8618421052631579
+      },
+      {
+        "train_frauds": 372,
+        "test_frauds": 70,
+        "median_amount": 847.935,
+        "night_share": 0.0,
+        "online_share": 0.5268817204301075,
+        "top_category": "shopping_net",
+        "recall": 0.9428571428571428
+      },
+      {
+        "train_frauds": 227,
+        "test_frauds": 52,
+        "median_amount": 296.25,
+        "night_share": 0.0,
+        "online_share": 0.1013215859030837,
+        "top_category": "grocery_pos",
+        "recall": 0.8653846153846154
+      },
+      {
+        "train_frauds": 1316,
+        "test_frauds": 270,
+        "median_amount": 350.53999999999996,
+        "night_share": 0.9521276595744681,
+        "online_share": 0.0,
+        "top_category": "shopping_pos",
+        "recall": 0.9888888888888889
+      },
+      {
+        "train_frauds": 453,
+        "test_frauds": 93,
+        "median_amount": 10.65,
+        "night_share": 0.9227373068432672,
+        "online_share": 0.2141280353200883,
+        "top_category": "gas_transport",
+        "recall": 0.9139784946236559
+      },
+      {
+        "train_frauds": 236,
+        "test_frauds": 49,
+        "median_amount": 885.54,
+        "night_share": 0.940677966101695,
+        "online_share": 1.0,
+        "top_category": "misc_net",
+        "recall": 1.0
+      }
+    ]
+  },
+  "drift": {
+    "unchanged": {
+      "auc_pr": 0.9689403836633196,
+      "auc_roc": 0.9987804960785606,
+      "alerts": 2348,
+      "precision": 0.5242759795570698,
+      "recall": 0.9647335423197492,
+      "value_recall": 0.9966821727502642,
+      "false_alerts_per_1000": 3.193454133764845,
+      "cost": 14037.91,
+      "fraud_amount": 692594.8300000001,
+      "expected_frauds": 1331.6160399687133,
+      "max_feature_psi": 0.09159720687089062,
+      "max_psi_feature": "weekday",
+      "score_psi": 0.0002243009872849022,
+      "alert_rate": 0.0066884297002740315
+    },
+    "daytime": {
+      "auc_pr": 0.8696946302622947,
+      "auc_roc": 0.99578971416012,
+      "alerts": 2202,
+      "precision": 0.49682107175295187,
+      "recall": 0.8573667711598746,
+      "value_recall": 0.962667206164389,
+      "false_alerts_per_1000": 3.1677235274945823,
+      "cost": 36866.5,
+      "fraud_amount": 692594.8300000001,
+      "expected_frauds": 1068.0848804185712,
+      "max_feature_psi": 0.09159720687089062,
+      "max_psi_feature": "weekday",
+      "score_psi": 0.00019425473828520368,
+      "alert_rate": 0.006272539267463125
+    },
+    "smaller_amounts": {
+      "auc_pr": 0.3371649937382913,
+      "auc_roc": 0.9288276004299798,
+      "alerts": 1464,
+      "precision": 0.2506830601092896,
+      "recall": 0.28761755485893414,
+      "value_recall": 0.4469600357831144,
+      "false_alerts_per_1000": 3.1362750087198163,
+      "cost": 122229.786,
+      "fraud_amount": 207778.449,
+      "expected_frauds": 402.5751121544349,
+      "max_feature_psi": 0.09159720687089062,
+      "max_psi_feature": "weekday",
+      "score_psi": 0.00017425739684282906,
+      "alert_rate": 0.004170298586542241
+    },
+    "daytime_and_smaller": {
+      "auc_pr": 0.06805840260976212,
+      "auc_roc": 0.8511386693980244,
+      "alerts": 1198,
+      "precision": 0.08180300500834725,
+      "recall": 0.0768025078369906,
+      "value_recall": 0.1265640836504656,
+      "false_alerts_per_1000": 3.1448518774765706,
+      "cost": 187471.15999999997,
+      "fraud_amount": 207778.449,
+      "expected_frauds": 219.2765620974095,
+      "max_feature_psi": 0.09159720687089062,
+      "max_psi_feature": "weekday",
+      "score_psi": 0.00015782758451194696,
+      "alert_rate": 0.003412580400736069
+    }
+  },
+  "importance": {
+    "amount": 2.0981945991516113,
+    "card_max_24h": 1.3620209693908691,
+    "card_sum_24h": 0.9757052659988403,
+    "night": 0.6371553540229797,
+    "amount_vs_card_cat": 0.5217862725257874,
+    "amount_vs_card": 0.4387354552745819,
+    "hour": 0.4160650670528412,
+    "card_n_24h": 0.36378929018974304,
+    "cat_grocery_pos": 0.34042584896087646,
+    "secs_since_prev": 0.3336460292339325,
+    "cat_gas_transport": 0.3112727701663971,
+    "card_n_30d": 0.25468164682388306
+  },
+  "score_replay_max_diff": 1.1920928955078125e-07,
+  "scoring_ms_one_payment_p95": 5.875654914416373,
+  "acceptance": [
+    {
+      "id": "auc_pr_gain_over_logistic_ci_low",
+      "text": "Better than logistic regression, 95% bootstrap interval above 0",
+      "value": 0.19864575669956278,
+      "limit": 0.0,
+      "passed": true
+    },
+    {
+      "id": "cost_vs_rules",
+      "text": "Total cost lower than the rules' cost",
+      "value": 0.24880673735673314,
+      "limit": 1.0,
+      "passed": true
+    },
+    {
+      "id": "expected_over_actual_frauds",
+      "text": "Calibrated: frauds expected / frauds observed",
+      "value": 1.0435862382199947,
+      "limit": [
+        0.8,
+        1.25
+      ],
+      "passed": true
+    },
+    {
+      "id": "worst_month_auc_pr_drop",
+      "text": "No test month more than 0.10 below the whole test",
+      "value": 0.017022133453644672,
+      "limit": 0.1,
+      "passed": true
+    },
+    {
+      "id": "max_feature_psi",
+      "text": "No model feature with a PSI above 0.25 between training and test",
+      "value": 0.09159720687089062,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "id": "unseen_cards_auc_pr_drop",
+      "text": "Cards never seen in training: less than 0.05 lost",
+      "value": 0.0027167924612019334,
+      "limit": 0.05,
+      "passed": true
+    },
+    {
+      "id": "score_replay_max_diff",
+      "text": "Saved model reloaded gives the same scores",
+      "value": 1.1920928955078125e-07,
+      "limit": 1e-06,
+      "passed": true
+    }
+  ]
+}
