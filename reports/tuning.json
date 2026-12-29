@@ -1,0 +1,334 @@
+{
+  "rows": {
+    "train": 1029427,
+    "valid": 121453
+  },
+  "frauds": {
+    "train": 5781,
+    "valid": 721
+  },
+  "runs": [
+    {
+      "name": "all features, all rows",
+      "group": "reference",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9817181117475497,
+      "auc_roc": 0.9997338587827383,
+      "trees": 335,
+      "seconds": 5.5
+    },
+    {
+      "name": "payment only, no history",
+      "group": "features",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 1029427,
+      "auc_pr": 0.8489123498062168,
+      "auc_roc": 0.9975581339405217,
+      "trees": 164,
+      "seconds": 1.9
+    },
+    {
+      "name": "keep 30% of genuine payments",
+      "group": "sampling",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 313361,
+      "auc_pr": 0.984995872827223,
+      "auc_roc": 0.9997916201692101,
+      "trees": 256,
+      "seconds": 3.0
+    },
+    {
+      "name": "keep 10% of genuine payments",
+      "group": "sampling",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 108101,
+      "auc_pr": 0.9818726751478204,
+      "auc_roc": 0.9997296082431609,
+      "trees": 181,
+      "seconds": 1.7
+    },
+    {
+      "name": "keep 3% of genuine payments",
+      "group": "sampling",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 36260,
+      "auc_pr": 0.9782206416130301,
+      "auc_roc": 0.9996761778118801,
+      "trees": 148,
+      "seconds": 1.4
+    },
+    {
+      "name": "class weight",
+      "group": "sampling",
+      "params": {
+        "scale_pos_weight": 177.0707490053624,
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9845317359887291,
+      "auc_roc": 0.9998061524193864,
+      "trees": 237,
+      "seconds": 4.8
+    },
+    {
+      "name": "search 1",
+      "group": "search",
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.1,
+        "min_child_weight": 20,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.981323070364506,
+      "auc_roc": 0.9996934327049749,
+      "trees": 284,
+      "seconds": 5.4
+    },
+    {
+      "name": "search 2",
+      "group": "search",
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.05,
+        "min_child_weight": 1,
+        "subsample": 0.7,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9833879767426099,
+      "auc_roc": 0.9997877372438665,
+      "trees": 566,
+      "seconds": 9.1
+    },
+    {
+      "name": "search 3",
+      "group": "search",
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.05,
+        "min_child_weight": 5,
+        "subsample": 0.9,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9840923901545517,
+      "auc_roc": 0.9997807640613707,
+      "trees": 479,
+      "seconds": 7.8
+    },
+    {
+      "name": "search 4",
+      "group": "search",
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.1,
+        "min_child_weight": 20,
+        "subsample": 0.7,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9792245184917405,
+      "auc_roc": 0.999636613329977,
+      "trees": 600,
+      "seconds": 6.4
+    },
+    {
+      "name": "search 5",
+      "group": "search",
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "min_child_weight": 20,
+        "subsample": 0.7,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9802335208710011,
+      "auc_roc": 0.9995877091489487,
+      "trees": 595,
+      "seconds": 8.4
+    },
+    {
+      "name": "search 6",
+      "group": "search",
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9823866822931824,
+      "auc_roc": 0.9997546404748878,
+      "trees": 302,
+      "seconds": 6.2
+    },
+    {
+      "name": "search 7",
+      "group": "search",
+      "params": {
+        "max_depth": 8,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.9,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9790606133619155,
+      "auc_roc": 0.9997294588998786,
+      "trees": 317,
+      "seconds": 6.6
+    },
+    {
+      "name": "search 8",
+      "group": "search",
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.05,
+        "min_child_weight": 20,
+        "subsample": 0.9,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9816443483021535,
+      "auc_roc": 0.9997258401972655,
+      "trees": 450,
+      "seconds": 7.8
+    },
+    {
+      "name": "search 9",
+      "group": "search",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "min_child_weight": 1,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9823139445216329,
+      "auc_roc": 0.9997757782933261,
+      "trees": 541,
+      "seconds": 7.9
+    },
+    {
+      "name": "search 10",
+      "group": "search",
+      "params": {
+        "max_depth": 10,
+        "learning_rate": 0.2,
+        "min_child_weight": 20,
+        "subsample": 0.9,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 10.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9759155529403181,
+      "auc_roc": 0.9996881252744757,
+      "trees": 144,
+      "seconds": 4.6
+    },
+    {
+      "name": "search 11",
+      "group": "search",
+      "params": {
+        "max_depth": 6,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.7,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9824346280566525,
+      "auc_roc": 0.9997553986792448,
+      "trees": 318,
+      "seconds": 6.0
+    },
+    {
+      "name": "search 12",
+      "group": "search",
+      "params": {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "min_child_weight": 20,
+        "subsample": 0.9,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0
+      },
+      "rows": 1029427,
+      "auc_pr": 0.9808367361571051,
+      "auc_roc": 0.9997337094394558,
+      "trees": 600,
+      "seconds": 6.9
+    }
+  ],
+  "best": {
+    "params": {
+      "max_depth": 10,
+      "learning_rate": 0.05,
+      "min_child_weight": 5,
+      "subsample": 0.9,
+      "colsample_bytree": 0.5,
+      "reg_lambda": 10.0
+    },
+    "trees": 479,
+    "auc_pr": 0.9840923901545517
+  },
+  "logistic": {
+    "auc_pr": 0.7970698885917072,
+    "auc_roc": 0.9817311292011012
+  },
+  "rules": {
+    "night_amount": 250,
+    "day_amount": 500,
+    "ratio": 1
+  }
+}

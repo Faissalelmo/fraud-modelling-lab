@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+mlflow.db
+mlruns/
+mlartifacts/
+.pytest_cache/
+data/creditcard.csv
+data/*.parquet
+!data/README.md
+reports/*.log
