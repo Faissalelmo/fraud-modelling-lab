@@ -8,3 +8,4 @@ data/creditcard.csv
 data/*.parquet
 !data/README.md
 reports/*.log
+data/test_scores.npz
